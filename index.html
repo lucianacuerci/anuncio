@@ -78,6 +78,13 @@
   .contato .botoes{justify-content:center}
   .aviso{margin-top:18px;font-size:.85rem;color:var(--suave)}
 
+  .btn.whats{background:#15803d;color:#fff}
+  .contatos{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+  .cartao{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:22px;flex:1 1 280px;max-width:420px}
+  .cartao .papel{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--suave)}
+  .cartao .nome{font-size:1.25rem;font-weight:700;color:var(--azul-escuro);margin-bottom:14px}
+  .cartao .botoes{justify-content:center}
+  .subtitulo-grupo{font-size:1rem;color:var(--azul-escuro);margin:20px 0 8px;padding-top:14px;border-top:1px solid var(--borda)}
   footer{background:var(--azul-escuro);color:#cbd5e1;text-align:center;padding:24px 16px;font-size:.85rem}
   header nav{display:flex;align-items:center}
   .btn-login{margin-left:18px;padding:7px 18px;border-radius:99px;border:2px solid var(--azul);background:var(--azul);color:#fff;font-weight:600;font-size:.95rem;transition:background .15s,color .15s}
@@ -130,6 +137,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ico-insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></symbol>
   <symbol id="ico-face" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1v2.4H7.7V14h2.7v8z"/></symbol>
+  <symbol id="ico-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol>
 </svg>
 
 <header class="topo">
@@ -151,10 +159,7 @@
       <span class="selo" id="selo">À VENDA</span>
       <h1 data-campo="titulo"></h1>
       <p data-campo="subtitulo"></p>
-      <div class="botoes">
-        <a class="btn insta" data-link="instagram" href="#contato" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-insta"/></svg>Chamar no Instagram</a>
-        <a class="btn face" data-link="facebook" href="#contato" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-face"/></svg>Chamar no Facebook</a>
-      </div>
+      <div class="botoes" id="heroBotoes"></div>
     </div>
   </div>
 </div>
@@ -200,11 +205,8 @@
 <section class="alt contato" id="contato">
   <div class="container">
     <h2>Tem interesse?</h2>
-    <p class="sub">Fale com <strong id="nomeProp">Luciana Cuerci</strong>, proprietária, pelas redes sociais e agende uma visita.</p>
-    <div class="botoes">
-      <a class="btn insta" data-link="instagram" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-insta"/></svg>Instagram</a>
-      <a class="btn face" data-link="facebook" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#ico-face"/></svg>Facebook</a>
-    </div>
+    <p class="sub">Escolha o canal de sua preferência e agende uma visita.</p>
+    <div class="contatos" id="contatos"></div>
     <p class="aviso">Envie uma mensagem direta informando seu nome e o melhor horário para a visita.</p>
   </div>
 </section>
@@ -316,14 +318,39 @@ function jsonp(params, tentativas = 2) {
 let DADOS = PADRAO;
 try { const c = JSON.parse(ler("anuncio_cache") || "null"); if (c && c.config) DADOS = c; } catch(e){}
 
+const corretorOn = c => String(c.corretor_ativo || "").toUpperCase() === "SIM" && !!(c.corretor_nome || c.corretor_whatsapp || c.corretor_instagram || c.corretor_facebook);
+function zapLink(n) {
+  let d = String(n || "").replace(/\D/g, "").replace(/^0+/, "");
+  if (d.length < 10) return "";
+  if (d.length <= 11) d = "55" + d;
+  return "https://wa.me/" + d + "?text=" + encodeURIComponent("Olá! Vi o anúncio do apartamento no Condomínio Completo e tenho interesse.");
+}
+function botoesContato(w, i, f, prefixo) {
+  const b = [];
+  const z = zapLink(w); if (z) b.push(["whats", z, "ico-whats", "WhatsApp"]);
+  if (/^https:\/\//i.test(i || "")) b.push(["insta", i, "ico-insta", "Instagram"]);
+  if (/^https:\/\//i.test(f || "")) b.push(["face", f, "ico-face", "Facebook"]);
+  return b.map(([cl, href, ic, rot]) => '<a class="btn ' + cl + '" href="' + esc(href) + '" target="_blank" rel="noopener"><svg class="ico"><use href="#' + ic + '"/></svg>' + prefixo + rot + "</a>").join("");
+}
+function renderContatos(c) {
+  const pessoas = [{ papel: "Proprietária", nome: c.proprietaria, w: c.whatsapp, i: c.instagram, f: c.facebook }];
+  const cor = corretorOn(c);
+  if (cor) pessoas.push({ papel: "Corretor(a)", nome: c.corretor_nome, w: c.corretor_whatsapp, i: c.corretor_instagram, f: c.corretor_facebook });
+  $("#contatos").innerHTML = pessoas.map(p => {
+    const b = botoesContato(p.w, p.i, p.f, "");
+    return b ? '<div class="cartao"><div class="papel">' + p.papel + '</div><div class="nome">' + esc(p.nome || "") + '</div><div class="botoes">' + b + "</div></div>" : "";
+  }).join("");
+  $("#heroBotoes").innerHTML = botoesContato(c.whatsapp, c.instagram, c.facebook, "Chamar no ") +
+    (cor ? '<a class="btn" style="background:#fff;color:var(--azul-escuro)" href="#contato">Falar com o corretor</a>' : "");
+}
+
 function renderizar(d) {
   const c = d.config || {};
   $$("[data-campo]").forEach(el => { if (c[el.dataset.campo] !== undefined) el.textContent = c[el.dataset.campo]; });
-  $$("[data-link]").forEach(a => a.href = linkOk(c[a.dataset.link]));
+  renderContatos(c);
   const selo = $("#selo"), s = (c.selo || "À VENDA").toUpperCase();
   selo.textContent = s; selo.className = "selo" + (s.startsWith("RESERV") ? " reservado" : s.startsWith("VEND") && s !== "À VENDA" ? " vendido" : "");
-  $("#nomeProp").textContent = c.proprietaria || "Luciana Cuerci";
-  $("#nomeRodape").textContent = c.proprietaria || "";
+  $("#nomeRodape").textContent = (c.proprietaria || "") + (corretorOn(c) && c.corretor_nome ? " · Corretor(a): " + c.corretor_nome : "");
   document.title = (c.titulo || "Apartamento à venda") + " | Nova Iguaçu, RJ";
   $("#listaEstrutura").innerHTML = (d.estrutura || []).map(i => "<li>" + esc(i) + "</li>").join("");
   const fotos = d.fotos || [];
@@ -375,13 +402,6 @@ $("#btnAbrirPainel").addEventListener("click", abrirPainel);
 
 /* ---------- painel ---------- */
 let ADM = null, ABA = "dados";
-const CAMPOS = [
-  ["selo","Situação","select"], ["titulo","Título"], ["subtitulo","Subtítulo","textarea"],
-  ["quartos","Quartos"], ["banheiros","Banheiros"], ["area","Área (ex.: 45 m²)"], ["vaga","Vaga (ex.: 1 vaga)"],
-  ["preco","Valor (ex.: R$ 180.000)"], ["descricao","Descrição do imóvel","textarea"],
-  ["proprietaria","Nome da proprietária"], ["instagram","Link do Instagram"], ["facebook","Link do Facebook"]
-];
-
 async function abrirPainel() {
   abrir("#modalPainel"); $("#corpoPainel").innerHTML = '<p class="ajuda">Carregando…</p>';
   try { const r = await jsonp({ acao: "admin", token: TOKEN }); ADM = r.dados; mostrarAba(ABA); }
@@ -394,6 +414,17 @@ function mostrarAba(a) {
   ({ dados: abaDados, fotos: abaFotos, estrutura: abaEstrutura })[a]();
 }
 
+const GRUPOS = [
+  { campos: [["selo","Situação","select"],["titulo","Título"],["subtitulo","Subtítulo","textarea"]] },
+  { grade: true, campos: [["quartos","Quartos"],["banheiros","Banheiros"],["area","Área (ex.: 45 m²)"],["vaga","Vaga (ex.: 1 vaga)"]] },
+  { campos: [["preco","Valor (ex.: R$ 180.000)"],["descricao","Descrição do imóvel","textarea"]] },
+  { titulo: "Contato da proprietária", ajuda: "Deixe em branco o que não quiser mostrar na página.",
+    campos: [["proprietaria","Nome"],["whatsapp","WhatsApp com DDD (ex.: 21 99999-9999)"],["instagram","Link do Instagram"],["facebook","Link do Facebook"]] },
+  { titulo: "Corretor", campos: [["corretor_ativo","Mostrar o corretor na página?","sn"]] },
+  { id: "dadosCorretor", campos: [["corretor_nome","Nome do corretor"],["corretor_whatsapp","WhatsApp do corretor com DDD"],["corretor_instagram","Link do Instagram do corretor"],["corretor_facebook","Link do Facebook do corretor"]] }
+];
+const CAMPOS = GRUPOS.flatMap(g => g.campos);
+
 /* --- aba Dados --- */
 function abaDados() {
   const c = ADM.config;
@@ -401,19 +432,28 @@ function abaDados() {
     const v = esc(c[k] || "");
     const ctl = tipo === "textarea" ? '<textarea id="f_' + k + '">' + v + "</textarea>"
       : tipo === "select" ? '<select id="f_' + k + '">' + ["À VENDA","RESERVADO","VENDIDO"].map(o => '<option' + (o === c[k] ? " selected" : "") + ">" + o + "</option>").join("") + "</select>"
+      : tipo === "sn" ? '<select id="f_' + k + '"><option value="NAO"' + (String(c[k]).toUpperCase() === "SIM" ? "" : " selected") + '>Não mostrar</option><option value="SIM"' + (String(c[k]).toUpperCase() === "SIM" ? " selected" : "") + ">Sim, mostrar</option></select>"
       : '<input id="f_' + k + '" value="' + v + '">';
     return '<div class="campo"><label for="f_' + k + '">' + rot + "</label>" + ctl + "</div>";
   };
-  const g = ks => CAMPOS.filter(x => ks.includes(x[0])).map(campo).join("");
-  $("#corpoPainel").innerHTML = g(["selo","titulo","subtitulo"]) + '<div class="grade2">' + g(["quartos","banheiros","area","vaga"]) + "</div>" + g(["preco","descricao","proprietaria","instagram","facebook"]) +
-    '<div class="acoes"><button class="b p" id="salvarDados">Salvar dados</button></div>';
+  const html = GRUPOS.map(g => {
+    let h = (g.titulo ? '<h4 class="subtitulo-grupo">' + g.titulo + "</h4>" : "") + (g.ajuda ? '<p class="ajuda">' + g.ajuda + "</p>" : "");
+    const cs = g.campos.map(campo).join("");
+    h += g.grade ? '<div class="grade2">' + cs + "</div>" : cs;
+    return g.id ? '<div id="' + g.id + '">' + h + "</div>" : h;
+  }).join("");
+  $("#corpoPainel").innerHTML = html + '<div class="acoes"><button class="b p" id="salvarDados">Salvar dados</button></div>';
+  const alt = () => { $("#dadosCorretor").style.display = $("#f_corretor_ativo").value === "SIM" ? "" : "none"; };
+  $("#f_corretor_ativo").addEventListener("change", alt); alt();
   $("#salvarDados").addEventListener("click", async ev => {
     const btn = ev.target; btn.disabled = true; btn.textContent = "Salvando…";
     const dados = {}; CAMPOS.forEach(([k]) => dados[k] = $("#f_" + k).value.trim());
     try {
-      await jsonp({ acao: "salvarConfig", token: TOKEN, dados: JSON.stringify(dados) });
+      const r = await jsonp({ acao: "salvarConfig", token: TOKEN, dados: JSON.stringify(dados) });
       Object.assign(ADM.config, dados); DADOS.config = Object.assign({}, DADOS.config, dados);
-      guardar("anuncio_cache", JSON.stringify(DADOS)); renderizar(DADOS); toast("Dados salvos!");
+      guardar("anuncio_cache", JSON.stringify(DADOS)); renderizar(DADOS);
+      if (r.alterados !== undefined && r.alterados < Object.keys(dados).length) toast("Salvo, mas o servidor está desatualizado: alguns campos novos não foram gravados. Atualize o Code.gs.", true);
+      else toast("Dados salvos!");
     } catch (e) { tratarErro(e); }
     btn.disabled = false; btn.textContent = "Salvar dados";
   });
